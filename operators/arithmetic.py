@@ -41,3 +41,14 @@ class Power(BinaryOperator):
 
     def apply(self, left, right):
         return pow(left, right)
+
+
+class Modulo(BinaryOperator):
+    def __init__(self):
+        super().__init__("%", 4)
+
+    def apply(self, left, right):
+        if right == 0:
+            raise ZeroDivisionError("Cannot modulo by zero")  # same as in division
+
+        return left % right
