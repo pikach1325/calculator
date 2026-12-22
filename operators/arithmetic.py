@@ -1,6 +1,6 @@
 from binary_operator import BinaryOperator
 from unary_operator import UnaryOperator
-from exceptions import DivisionByZeroError, NegativeFactorialError, NotIntegerFactorialError
+from exceptions import DivisionByZeroError, NegativeFactorialError, NotIntegerFactorialError, NegativeDigitSumError
 
 
 class Addition(BinaryOperator):
@@ -102,5 +102,22 @@ class Factorial(UnaryOperator):
 
         for number in range(2, int(operand) + 1):
             result *= number
+
+        return result
+
+
+class DigitSum(UnaryOperator):
+    def __init__(self):
+        super().__init__("#", 6)
+
+    def apply(self, operand):
+        if operand < 0:
+            raise NegativeDigitSumError("Digit sum only works on positive numbers")
+
+        digits = str(operand).replace(".", "")
+        result = 0
+
+        for digit in digits:
+            result += int(digit)
 
         return result

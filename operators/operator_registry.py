@@ -36,7 +36,8 @@ def create_operator_registry():
         Minimum(),
         Average(),
         Negation(),
-        Factorial()
+        Factorial(),
+        DigitSum()
     ]
 
     for operator in operators:

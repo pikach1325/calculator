@@ -34,5 +34,10 @@ class NotIntegerFactorialError(MathDomainError):
     """Raised when attempting to factorial on not an integer"""
 
 
+class NegativeDigitSumError(MathDomainError):
+    """Raised when attempting to digit sum on a negative number"""
+
+
 class ComplexResultError(MathDomainError):
     """Raised when a result returned a complex number"""
+

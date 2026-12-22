@@ -1,4 +1,4 @@
-from exceptions import CalculationError, MathDomainError
+from exceptions import CalculationError, ComplexResultError
 
 
 class Evaluator:
@@ -42,6 +42,6 @@ class Evaluator:
     @staticmethod
     def validate_result(result):
         if isinstance(result, complex):
-            raise MathDomainError("The result is not a real number")
+            raise ComplexResultError("The result is not a real number")
 
         return result
