@@ -1,0 +1,9 @@
+from binary_operator import BinaryOperator
+
+
+class Addition(BinaryOperator):
+    def __init__(self):
+        super().__init__("+", 1) # initialize the "basic" operator class
+
+    def apply(self, left, right):
+        return left + right
