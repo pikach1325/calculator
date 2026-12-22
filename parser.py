@@ -71,17 +71,6 @@ class Parser:
 
         return left
 
-    # ------- precedence 4 -------
-    def parse_modulo(self, is_start):
-        left = self.parse_power(is_start)
-
-        while self._match_symbol("%"):
-            right = self.parse_power(False)
-
-            left = ("binary", "%", left, right)
-
-        return left
-
     # ------- precedence 3 -------
     def parse_power(self, is_start):
         initial_minuses = 0
@@ -97,15 +86,26 @@ class Parser:
                     if token == ("SYMBOL", "~") or token == ("SYMBOL", "!"):
                         raise ValueError("Unary minus must be followed by a number, parentheses or another unary minus")  # fix later
 
-        left = self.parse_min_max_avg(is_start)
+        left = self.parse_modulo(is_start)
 
         while self._match_symbol("^"):  # handles pow
-            right = self.parse_min_max_avg(is_start)
+            right = self.parse_modulo(is_start)
 
             left = ("binary", "^", left, right)
 
         if initial_minuses % 2 == 1:  # handles unary minus
             left = ("sign", left)
+
+        return left
+
+    # ------- precedence 4 -------
+    def parse_modulo(self, is_start):
+        left = self.parse_min_max_avg(is_start)
+
+        while self._match_symbol("%"):
+            right = self.parse_min_max_avg(False)
+
+            left = ("binary", "%", left, right)
 
         return left
 
