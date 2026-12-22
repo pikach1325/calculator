@@ -15,6 +15,9 @@ class Parser:
 
         result = self.parse_add_sub(True)
 
+        if self.current() is not None:  # current should be equal to None at the end, if not - found irecognizeable token
+            raise ValueError(f"Unexpected token: {self.current()[1]}")  # fix later
+
         return result
 
     # ------- precedence 1 -------
@@ -41,7 +44,22 @@ class Parser:
 
     # ------- precedence 2 -------
     def parse_mul_div(self, is_start):
-        pass
+        left = self.parse_modulo(is_start)
+
+        while self.current() is not None:
+            token = self.current()
+
+            if token[0] == "SYMBOL" and token[1] in ("*", "/"):
+                operator = token[1]
+                self.position += 1
+
+                right = self.parse_modulo(False)
+
+                left = ("binary", operator, left, right)
+            else:
+                break
+
+        return left
 
     # ------- precedence 4 -------
     def parse_modulo(self, is_start):
