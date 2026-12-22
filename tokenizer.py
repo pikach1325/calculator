@@ -4,7 +4,7 @@ from exceptions import TokenizerError
 
 class Tokenizer:
     NUMBER_PATTERN = re.compile(r"\d+(?:\.\d*)?|\.\d+")
-    VALID_SYMBOLS = {"+", "-", "*", "/", "^", "%", "$", "&", "@", "~", "!", "(", ")"}
+    VALID_SYMBOLS = {"+", "-", "*", "/", "^", "%", "$", "&", "@", "~", "!", "#", "(", ")"}
 
     def tokenize(self, expression):
         tokens = []
