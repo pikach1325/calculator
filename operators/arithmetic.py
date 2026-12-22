@@ -104,3 +104,20 @@ class Factorial(UnaryOperator):
             result *= number
 
         return result
+
+
+class DigitSum(UnaryOperator):
+    def __init__(self):
+        super().__init__("#", 6)
+
+    def apply(self, operand):
+        if operand < 0:
+            raise ValueError("Digit sum only works on positive numbers")  # should fix
+
+        digits = str(operand).replace(".", "")
+        result = 0
+
+        for digit in digits:
+            result += int(digit)
+
+        return result
