@@ -1,0 +1,64 @@
+class Parser:
+    def __init__(self, tokens):
+        self.tokens = tokens
+        self.position = 0
+
+    def current(self):
+        if self.position >= len(self.tokens):
+            return None
+
+        return self.tokens[self.position]
+
+    def parse(self):
+        if not self.tokens:
+            raise Exception("Expression cannot be empty")  # fix later
+
+        result = self.parse_add_sub(True)
+
+        return result
+
+    # ------- precedence 1 -------
+    def parse_add_sub(self, is_start):
+        if is_start and self.current() == ("SYMBOL", "+"):
+            raise ValueError("No such thing as unary '+'")  # fix later
+
+        left = self.parse_mul_div(is_start)
+
+        while self.current() is not None:
+            token = self.current()
+
+            if token[0] == "SYMBOL" and token[1] in ("+", "-"):
+                operator = token[1]
+                self.position += 1
+
+                right = self.parse_mul_div(False)  # continuing the parsing from the right side of the expression _ + _
+
+                left = ("binary", operator, left, right)
+            else:
+                break
+
+        return left
+
+    # ------- precedence 2 -------
+    def parse_mul_div(self, is_start):
+        pass
+
+    # ------- precedence 4 -------
+    def parse_modulo(self, is_start):
+        pass
+
+    # ------- precedence 3 -------
+    def parse_power(self, is_start):
+        pass
+
+    # ------- precedence 5 -------
+    def parse_min_max_avg(self, is_start):
+        pass
+
+    # ------- precedence 6 -------
+    def parse_unary(self, is_start):
+        pass
+
+    # ------- parenthesis -------
+    def parse_primary(self, is_start):
+        pass
