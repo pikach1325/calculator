@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from operator import Operator
+from operators.operator import Operator
 
 
 class UnaryOperator(Operator):

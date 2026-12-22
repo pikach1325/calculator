@@ -40,4 +40,3 @@ class NegativeDigitSumError(MathDomainError):
 
 class ComplexResultError(MathDomainError):
     """Raised when a result returned a complex number"""
-

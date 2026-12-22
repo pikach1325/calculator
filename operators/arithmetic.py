@@ -1,11 +1,17 @@
-from binary_operator import BinaryOperator
-from unary_operator import UnaryOperator
-from exceptions import DivisionByZeroError, NegativeFactorialError, NotIntegerFactorialError, NegativeDigitSumError
+from operators.binary_operator import BinaryOperator
+from operators.unary_operator import UnaryOperator
+
+from exceptions import (
+    DivisionByZeroError,
+    NegativeDigitSumError,
+    NegativeFactorialError,
+    NotIntegerFactorialError,
+)
 
 
 class Addition(BinaryOperator):
     def __init__(self):
-        super().__init__("+", 1) # initialize the "basic" operator class
+        super().__init__("+", 1)  # initialize the "basic" operator class
 
     def apply(self, left, right):
         return left + right
@@ -61,7 +67,7 @@ class Maximum(BinaryOperator):
         super().__init__("$", 5)
 
     def apply(self, left, right):
-        return left if left > right else right
+        return max(right, left)
 
 
 class Minimum(BinaryOperator):
@@ -69,7 +75,7 @@ class Minimum(BinaryOperator):
         super().__init__("&", 5)
 
     def apply(self, left, right):
-        return left if left < right else right
+        return min(right, left)
 
 
 class Average(BinaryOperator):
@@ -98,7 +104,9 @@ class Factorial(UnaryOperator):
         if operand != int(operand):
             raise NotIntegerFactorialError("Factorial accepts integers only")
         if operand < 0:
-            raise NegativeFactorialError("Factorial can not be done on a negative integer")
+            raise NegativeFactorialError(
+                "Factorial can not be done on a negative integer"
+            )
 
         for number in range(2, int(operand) + 1):
             result *= number
