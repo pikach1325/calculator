@@ -7,3 +7,11 @@ class Addition(BinaryOperator):
 
     def apply(self, left, right):
         return left + right
+
+
+class Subtraction(BinaryOperator):
+    def __init__(self):
+        super().__init__("-", 1)
+
+    def apply(self, left, right):
+        return left - right
