@@ -68,3 +68,11 @@ class Minimum(BinaryOperator):
 
     def apply(self, left, right):
         return left if left < right else right
+
+
+class Average(BinaryOperator):
+    def __init__(self):
+        super().__init__("@", 5)
+
+    def apply(self, left, right):
+        return (left + right) / 2
