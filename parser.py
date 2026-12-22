@@ -168,4 +168,21 @@ class Parser:
 
     # ------- parenthesis -------
     def parse_primary(self, is_start):
-        pass
+        token = self.current()
+
+        if token is None:
+            raise ValueError("Expected an operand (after '~' and or '-')")  # fix later
+
+        if token[0] == "NUMBER":
+            self.position += 1
+            return "number", token[1]
+
+        if self._match_symbol("("):
+            result = self.parse_add_sub(True)  # run again for expression inside the parenthesis
+
+            if not self._match_symbol(")"):
+                raise ValueError("Missing closing parenthesis")  # fix later
+
+            return result
+
+        raise ValueError(f"Expected a number or parentheses, got '{token[1]}'")  # fix later
