@@ -54,7 +54,7 @@ class Parser:
 
     # ------- precedence 2 -------
     def parse_mul_div(self, is_start):
-        left = self.parse_modulo(is_start)
+        left = self.parse_power(is_start)
 
         while self.current() is not None:
             token = self.current()
@@ -63,7 +63,7 @@ class Parser:
                 operator = token[1]
                 self.position += 1
 
-                right = self.parse_modulo(False)
+                right = self.parse_power(False)
 
                 left = ("binary", operator, left, right)
             else:
@@ -130,7 +130,41 @@ class Parser:
 
     # ------- precedence 6 -------
     def parse_unary(self, is_start):
-        pass
+        tilde_found = False
+
+        if self._match_symbol("~"):
+            tilde_found = True
+
+            if self.current() == ("SYMBOL", "~"):
+                raise ValueError("Two following tilde operators are invalid")  # fix later
+
+        minus_count = 0
+
+        while self._match_symbol("-"):
+            minus_count += 1
+
+        if self.current() == ("SYMBOL", "~"):  # sign minus can not be followed by another tilde
+            raise ValueError("Sign minus cannot be followed by tilde")  # fix later
+
+        if tilde_found:
+            token = self.current()
+
+            if token is None or token[0] != "NUMBER":
+                raise ValueError("Tilde must be followed by a number")  # fix later
+
+        result = self.parse_primary(is_start)
+
+        # left to right
+        if minus_count % 2 == 1:
+            result = ("sign", result)
+
+        if tilde_found:
+            result = ("unary", "~", result)
+
+        while self._match_symbol("!"):
+            result = ("unary", "!", result)
+
+        return result
 
     # ------- parenthesis -------
     def parse_primary(self, is_start):
