@@ -33,3 +33,11 @@ class Division(BinaryOperator):
         if right == 0:
             raise ZeroDivisionError("Cannot divide by zero")  # change later for own costumized exception(?)
         return left / right
+
+
+class Power(BinaryOperator):
+    def __init__(self):
+        super().__init__("^", 3)
+
+    def apply(self, left, right):
+        return pow(left, right)
