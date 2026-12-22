@@ -52,3 +52,11 @@ class Modulo(BinaryOperator):
             raise ZeroDivisionError("Cannot modulo by zero")  # same as in division
 
         return left % right
+
+
+class Maximum(BinaryOperator):
+    def __init__(self):
+        super().__init__("$", 5)
+
+    def apply(self, left, right):
+        return left if left > right else right
