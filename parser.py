@@ -44,7 +44,7 @@ class Parser:
                 operator = token[1]
                 self.position += 1
 
-                right = self.parse_mul_div(False) # continuing the parsing from the right side of the expression _ + _
+                right = self.parse_mul_div(False)  # continuing the parsing from the right side of the expression _ + _
 
                 left = ("binary", operator, left, right)
             else:
@@ -84,7 +84,30 @@ class Parser:
 
     # ------- precedence 3 -------
     def parse_power(self, is_start):
-        pass
+        initial_minuses = 0
+
+        if is_start:  # checking for unary minus/es
+            while self._match_symbol("-"):
+                initial_minuses += 1
+
+            if initial_minuses > 0:
+                token = self.current()
+
+                if token is not None:
+                    if token == ("SYMBOL", "~") or token == ("SYMBOL", "!"):
+                        raise ValueError("Unary minus must be followed by a number, parentheses or another unary minus")  # fix later
+
+        left = self.parse_min_max_avg(is_start)
+
+        while self._match_symbol("^"):  # handles pow
+            right = self.parse_min_max_avg(is_start)
+
+            left = ("binary", "^", left, right)
+
+        if initial_minuses % 2 == 1:  # handles unary minus
+            left = ("sign", left)
+
+        return left
 
     # ------- precedence 5 -------
     def parse_min_max_avg(self, is_start):
