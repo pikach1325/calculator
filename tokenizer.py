@@ -2,10 +2,12 @@ import re
 
 from exceptions import TokenizerError
 
+from typing import ClassVar
+
 
 class Tokenizer:
     NUMBER_PATTERN = re.compile(r"\d+(?:\.\d*)?|\.\d+")
-    VALID_SYMBOLS = {
+    VALID_SYMBOLS: ClassVar[set] = {  # linter make problems otherwise..
         "+",
         "-",
         "*",
