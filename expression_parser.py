@@ -15,10 +15,9 @@ class Parser:
     def _match_symbol(self, symbol):
         token = self.current()
 
-        if token is not None:
-            if token == ("SYMBOL", symbol):
-                self.position += 1
-                return True
+        if token is not None and token == ("SYMBOL", symbol):
+            self.position += 1
+            return True
 
         return False
 
@@ -89,11 +88,13 @@ class Parser:
             if initial_minuses > 0:
                 token = self.current()
 
-                if token is not None:
-                    if token == ("SYMBOL", "~") or token == ("SYMBOL", "!"):
-                        raise ParserError(
-                            "Unary minus must be followed by a number, parentheses or another unary minus"
-                        )
+                if token is not None and token in (
+                    ("SYMBOL", "~"),
+                    ("SYMBOL", "!"),
+                ):
+                    raise ParserError(
+                        "Unary minus must be followed by a number, parentheses or another unary minus"
+                    )
 
         left = self.parse_modulo(is_start)
 
