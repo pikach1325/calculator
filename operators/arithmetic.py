@@ -85,3 +85,21 @@ class Negation(UnaryOperator):
 
     def apply(self, operand):
         return -operand
+
+
+class Factorial(UnaryOperator):
+    def __init__(self):
+        super().__init__("!", 6)
+
+    def apply(self, operand):
+        result = 1
+
+        if operand != int(operand):
+            raise ValueError("Factorial accepts integers only")
+        if operand < 0:
+            raise ValueError("Factorial can not be done on a negative integer")
+
+        for number in range(2, int(operand) + 1):
+            result *= number
+
+        return result
