@@ -60,3 +60,11 @@ class Maximum(BinaryOperator):
 
     def apply(self, left, right):
         return left if left > right else right
+
+
+class Minimum(BinaryOperator):
+    def __init__(self):
+        super().__init__("&", 5)
+
+    def apply(self, left, right):
+        return left if left < right else right
