@@ -40,7 +40,7 @@ class Evaluator:
             raise CalculationError(str(error)) from error
 
     @staticmethod
-    def validate_result(self, result):
+    def validate_result(result):
         if isinstance(result, complex):
             raise MathDomainError("The result is not a real number")
 
