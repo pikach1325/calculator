@@ -1,3 +1,6 @@
+from exceptions import ParserError
+
+
 class Parser:
     def __init__(self, tokens):
         self.tokens = tokens
@@ -21,19 +24,19 @@ class Parser:
 
     def parse(self):
         if not self.tokens:
-            raise Exception("Expression cannot be empty")  # fix later
+            raise ParserError("Expression cannot be empty")
 
         result = self.parse_add_sub(True)
 
         if self.current() is not None:  # current should be equal to None at the end, if not - found irecognizeable token
-            raise ValueError(f"Unexpected token: {self.current()[1]}")  # fix later
+            raise ParserError(f"Unexpected token: {self.current()[1]}")
 
         return result
 
     # ------- precedence 1 -------
     def parse_add_sub(self, is_start):
         if is_start and self.current() == ("SYMBOL", "+"):
-            raise ValueError("No such thing as unary '+'")  # fix later
+            raise ParserError("No such thing as unary '+'")
 
         left = self.parse_mul_div(is_start)
 
@@ -84,7 +87,7 @@ class Parser:
 
                 if token is not None:
                     if token == ("SYMBOL", "~") or token == ("SYMBOL", "!"):
-                        raise ValueError("Unary minus must be followed by a number, parentheses or another unary minus")  # fix later
+                        raise ParserError("Unary minus must be followed by a number, parentheses or another unary minus")
 
         left = self.parse_modulo(is_start)
 
@@ -136,7 +139,7 @@ class Parser:
             tilde_found = True
 
             if self.current() == ("SYMBOL", "~"):
-                raise ValueError("Two following tilde operators are invalid")  # fix later
+                raise ParserError("Two following tilde operators are invalid")
 
         minus_count = 0
 
@@ -144,13 +147,13 @@ class Parser:
             minus_count += 1
 
         if self.current() == ("SYMBOL", "~"):  # sign minus can not be followed by another tilde
-            raise ValueError("Sign minus cannot be followed by tilde")  # fix later
+            raise ParserError("Sign minus cannot be followed by tilde")
 
         if tilde_found:
             token = self.current()
 
             if token is None or token[0] != "NUMBER":
-                raise ValueError("Tilde must be followed by a number")  # fix later
+                raise ParserError("Tilde must be followed by a number")
 
         result = self.parse_primary(is_start)
 
@@ -171,7 +174,7 @@ class Parser:
         token = self.current()
 
         if token is None:
-            raise ValueError("Expected an operand (after '~' and or '-')")  # fix later
+            raise ParserError("Expected an operand (after '~' and or '-')")  # fix later
 
         if token[0] == "NUMBER":
             self.position += 1
@@ -181,8 +184,8 @@ class Parser:
             result = self.parse_add_sub(True)  # run again for expression inside the parenthesis
 
             if not self._match_symbol(")"):
-                raise ValueError("Missing closing parenthesis")  # fix later
+                raise ParserError("Missing closing parenthesis")
 
             return result
 
-        raise ValueError(f"Expected a number or parentheses, got '{token[1]}'")  # fix later
+        raise ParserError(f"Expected a number or parentheses, got '{token[1]}'")

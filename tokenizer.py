@@ -1,4 +1,5 @@
 import re
+from exceptions import TokenizerError
 
 
 class Tokenizer:
@@ -30,6 +31,6 @@ class Tokenizer:
                 position += 1
                 continue
 
-            raise ValueError(f"Invalid character '{character}' at position {position}")  # not a valid character
+            raise TokenizerError(f"Invalid character '{character}' at position {position}")  # not a valid character
 
         return tokens
