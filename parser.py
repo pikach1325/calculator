@@ -111,7 +111,22 @@ class Parser:
 
     # ------- precedence 5 -------
     def parse_min_max_avg(self, is_start):
-        pass
+        left = self.parse_unary(is_start)
+
+        while self.current() is not None:
+            token = self.current()
+
+            if token[0] == "SYMBOL" and token[1] in ("$", "&", "@"):
+                operator = token[1]
+                self.position += 1
+
+                right = self.parse_unary(is_start)
+
+                left = ("binary", operator, left, right)
+            else:
+                break
+
+        return left
 
     # ------- precedence 6 -------
     def parse_unary(self, is_start):
