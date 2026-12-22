@@ -1,9 +1,12 @@
+from exceptions import CalculationError, MathDomainError
+
+
 class Evaluator:
     def __init__(self, operator_registry):
         self.operator_registry = operator_registry
 
     def evaluate(self, expression):
-        
+
         node_type = expression[0]
 
         try:
@@ -31,14 +34,14 @@ class Evaluator:
 
                 return self.validate_result(result)
 
-            raise Exception("Unknown expression type")  # fix later
+            raise CalculationError("Unknown expression type")
 
         except (ValueError, ZeroDivisionError, OverflowError) as error:
-            raise Exception(str(error)) from error  # fix later
+            raise CalculationError(str(error)) from error
 
     @staticmethod
     def validate_result(self, result):
         if isinstance(result, complex):
-            raise ValueError("The result is not a real number")  # fix later
+            raise MathDomainError("The result is not a real number")
 
         return result
