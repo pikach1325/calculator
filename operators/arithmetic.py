@@ -1,12 +1,12 @@
-from operators.binary_operator import BinaryOperator
-from operators.unary_operator import UnaryOperator
-
 from exceptions import (
     DivisionByZeroError,
     NegativeDigitSumError,
     NegativeFactorialError,
     NotIntegerFactorialError,
 )
+
+from operators.binary_operator import BinaryOperator
+from operators.unary_operator import UnaryOperator
 
 
 class Addition(BinaryOperator):
