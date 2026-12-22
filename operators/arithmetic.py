@@ -15,3 +15,12 @@ class Subtraction(BinaryOperator):
 
     def apply(self, left, right):
         return left - right
+
+
+class Multiplication(BinaryOperator):
+    def __init__(self):
+        super().__init__("*", 2)
+
+    def apply(self, left, right):
+        return left * right
+
