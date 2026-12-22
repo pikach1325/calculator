@@ -4,7 +4,6 @@ from exceptions import (
     NegativeFactorialError,
     NotIntegerFactorialError,
 )
-
 from operators.binary_operator import BinaryOperator
 from operators.unary_operator import UnaryOperator
 

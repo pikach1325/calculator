@@ -1,8 +1,7 @@
 import re
+from typing import ClassVar
 
 from exceptions import TokenizerError
-
-from typing import ClassVar
 
 
 class Tokenizer:
