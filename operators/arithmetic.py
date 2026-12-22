@@ -1,4 +1,5 @@
 from binary_operator import BinaryOperator
+from unary_operator import UnaryOperator
 
 
 class Addition(BinaryOperator):
@@ -76,3 +77,11 @@ class Average(BinaryOperator):
 
     def apply(self, left, right):
         return (left + right) / 2
+
+
+class Negation(UnaryOperator):
+    def __init__(self):
+        super().__init__("~", 6)
+
+    def apply(self, operand):
+        return -operand
