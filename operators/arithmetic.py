@@ -1,6 +1,6 @@
 from binary_operator import BinaryOperator
 from unary_operator import UnaryOperator
-from exceptions import DivisionByZeroError, NegativeFactorialError, NotIntegerFactorialError
+from exceptions import DivisionByZeroError, NegativeFactorialError, NotIntegerFactorialError, NegativeDigitSumError
 
 
 class Addition(BinaryOperator):
@@ -112,7 +112,7 @@ class DigitSum(UnaryOperator):
 
     def apply(self, operand):
         if operand < 0:
-            raise ValueError("Digit sum only works on positive numbers")  # should fix
+            raise NegativeDigitSumError("Digit sum only works on positive numbers")
 
         digits = str(operand).replace(".", "")
         result = 0
