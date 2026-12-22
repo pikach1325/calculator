@@ -1,5 +1,5 @@
-from operators.arithmetic import *
 from exceptions import RegistryError
+from operators.arithmetic import *
 
 
 class OperatorRegistry:

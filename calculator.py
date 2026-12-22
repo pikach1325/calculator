@@ -1,6 +1,6 @@
 from evaluator import Evaluator
-from operators.operator_registry import create_operator_registry
 from expression_parser import Parser
+from operators.operator_registry import create_operator_registry
 from tokenizer import Tokenizer
 
 

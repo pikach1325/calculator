@@ -1,4 +1,5 @@
 from abc import abstractmethod
+
 from operators.operator import Operator
 
 
