@@ -1,4 +1,5 @@
 from arithmetic import *
+from exceptions import RegistryError
 
 
 class OperatorRegistry:
@@ -13,7 +14,7 @@ class OperatorRegistry:
 
     def get(self, symbol):
         if symbol not in self._operators:
-            raise ValueError(f"Unknown operator: {symbol}")  # fix later
+            raise RegistryError(f"Unknown operator: {symbol}")
 
         return self._operators[symbol]
 
