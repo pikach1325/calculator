@@ -24,3 +24,12 @@ class Multiplication(BinaryOperator):
     def apply(self, left, right):
         return left * right
 
+
+class Division(BinaryOperator):
+    def __init__(self):
+        super().__init__("/", 2)
+
+    def apply(self, left, right):
+        if right == 0:
+            raise ZeroDivisionError("Cannot divide by zero")  # change later for own costumized exception(?)
+        return left / right
