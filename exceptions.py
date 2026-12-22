@@ -30,5 +30,9 @@ class NegativeFactorialError(MathDomainError):
     """Raised when attempting to factorial on a negative number"""
 
 
+class NotIntegerFactorialError(MathDomainError):
+    """Raised when attempting to factorial on not an integer"""
+
+
 class ComplexResultError(MathDomainError):
     """Raised when a result returned a complex number"""

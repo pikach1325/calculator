@@ -1,5 +1,6 @@
 from binary_operator import BinaryOperator
 from unary_operator import UnaryOperator
+from exceptions import DivisionByZeroError, NegativeFactorialError, NotIntegerFactorialError
 
 
 class Addition(BinaryOperator):
@@ -32,7 +33,7 @@ class Division(BinaryOperator):
 
     def apply(self, left, right):
         if right == 0:
-            raise ZeroDivisionError("Cannot divide by zero")  # change later for own costumized exception(?)
+            raise DivisionByZeroError("Cannot divide by zero")
         return left / right
 
 
@@ -50,7 +51,7 @@ class Modulo(BinaryOperator):
 
     def apply(self, left, right):
         if right == 0:
-            raise ZeroDivisionError("Cannot modulo by zero")  # same as in division
+            raise DivisionByZeroError("Cannot modulo by zero")
 
         return left % right
 
@@ -95,9 +96,9 @@ class Factorial(UnaryOperator):
         result = 1
 
         if operand != int(operand):
-            raise ValueError("Factorial accepts integers only")
+            raise NotIntegerFactorialError("Factorial accepts integers only")
         if operand < 0:
-            raise ValueError("Factorial can not be done on a negative integer")
+            raise NegativeFactorialError("Factorial can not be done on a negative integer")
 
         for number in range(2, int(operand) + 1):
             result *= number
