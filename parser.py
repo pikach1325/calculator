@@ -9,6 +9,16 @@ class Parser:
 
         return self.tokens[self.position]
 
+    def _match_symbol(self, symbol):
+        token = self.current()
+
+        if token is not None:
+            if token == ("SYMBOL", symbol):
+                self.position += 1
+                return True
+
+        return False
+
     def parse(self):
         if not self.tokens:
             raise Exception("Expression cannot be empty")  # fix later
@@ -34,7 +44,7 @@ class Parser:
                 operator = token[1]
                 self.position += 1
 
-                right = self.parse_mul_div(False)  # continuing the parsing from the right side of the expression _ + _
+                right = self.parse_mul_div(False) # continuing the parsing from the right side of the expression _ + _
 
                 left = ("binary", operator, left, right)
             else:
@@ -63,7 +73,14 @@ class Parser:
 
     # ------- precedence 4 -------
     def parse_modulo(self, is_start):
-        pass
+        left = self.parse_power(is_start)
+
+        while self._match_symbol("%"):
+            right = self.parse_power(False)
+
+            left = ("binary", "%", left, right)
+
+        return left
 
     # ------- precedence 3 -------
     def parse_power(self, is_start):
