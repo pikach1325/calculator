@@ -164,8 +164,10 @@ class Parser:
         if tilde_found:
             result = ("unary", "~", result)
 
-        while self._match_symbol("!"):
-            result = ("unary", "!", result)
+        while self.current is not None and self.current[1] in ("!", "#"):
+            operator = self.current[1]
+            self.position += 1
+            result = ("unary", operator, result)
 
         return result
 
