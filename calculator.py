@@ -1,7 +1,7 @@
+from evaluator import Evaluator
+from expression_parser import Parser
 from operators.operator_registry import create_operator_registry
 from tokenizer import Tokenizer
-from parser import Parser
-from evaluator import Evaluator
 
 
 class Calculator:

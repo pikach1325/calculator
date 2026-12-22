@@ -15,10 +15,9 @@ class Parser:
     def _match_symbol(self, symbol):
         token = self.current()
 
-        if token is not None:
-            if token == ("SYMBOL", symbol):
-                self.position += 1
-                return True
+        if token is not None and token == ("SYMBOL", symbol):
+            self.position += 1
+            return True
 
         return False
 
@@ -28,7 +27,9 @@ class Parser:
 
         result = self.parse_add_sub(True)
 
-        if self.current() is not None:  # current should be equal to None at the end, if not - found irecognizeable token
+        if (
+            self.current() is not None
+        ):  # current should be equal to None at the end, if not - found irecognizeable token
             raise ParserError(f"Unexpected token: {self.current()[1]}")
 
         return result
@@ -47,7 +48,9 @@ class Parser:
                 operator = token[1]
                 self.position += 1
 
-                right = self.parse_mul_div(False)  # continuing the parsing from the right side of the expression _ + _
+                right = self.parse_mul_div(
+                    False
+                )  # continuing the parsing from the right side of the expression _ + _
 
                 left = ("binary", operator, left, right)
             else:
@@ -85,9 +88,13 @@ class Parser:
             if initial_minuses > 0:
                 token = self.current()
 
-                if token is not None:
-                    if token == ("SYMBOL", "~") or token == ("SYMBOL", "!"):
-                        raise ParserError("Unary minus must be followed by a number, parentheses or another unary minus")
+                if token is not None and token in (
+                    ("SYMBOL", "~"),
+                    ("SYMBOL", "!"),
+                ):
+                    raise ParserError(
+                        "Unary minus must be followed by a number, parentheses or another unary minus"
+                    )
 
         left = self.parse_modulo(is_start)
 
@@ -146,7 +153,10 @@ class Parser:
         while self._match_symbol("-"):
             minus_count += 1
 
-        if self.current() == ("SYMBOL", "~"):  # sign minus can not be followed by another tilde
+        if self.current() == (
+            "SYMBOL",
+            "~",
+        ):  # sign minus can not be followed by another tilde
             raise ParserError("Sign minus cannot be followed by tilde")
 
         if tilde_found:
@@ -164,8 +174,8 @@ class Parser:
         if tilde_found:
             result = ("unary", "~", result)
 
-        while self.current is not None and self.current[1] in ("!", "#"):
-            operator = self.current[1]
+        while self.current() is not None and self.current()[1] in ("!", "#"):
+            operator = self.current()[1]
             self.position += 1
             result = ("unary", operator, result)
 
@@ -183,7 +193,9 @@ class Parser:
             return "number", token[1]
 
         if self._match_symbol("("):
-            result = self.parse_add_sub(True)  # run again for expression inside the parenthesis
+            result = self.parse_add_sub(
+                True
+            )  # run again for expression inside the parenthesis
 
             if not self._match_symbol(")"):
                 raise ParserError("Missing closing parenthesis")

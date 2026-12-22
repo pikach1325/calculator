@@ -6,10 +6,10 @@ def main():
     calculator = Calculator()
 
     print(
-            """Welcome to the SOLID Calculator!""",
-            """Enter an expression to calculate.""",
-            """Type 'exit' to quit.\n"""
-          )
+        """Welcome to the SOLID Calculator!""",
+        """Enter an expression to calculate.""",
+        """Type 'exit' to quit.\n""",
+    )
 
     while True:
         expression = input(">>> ").strip()

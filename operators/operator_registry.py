@@ -1,5 +1,5 @@
-from arithmetic import *
 from exceptions import RegistryError
+from operators.arithmetic import *
 
 
 class OperatorRegistry:
@@ -37,7 +37,7 @@ def create_operator_registry():
         Average(),
         Negation(),
         Factorial(),
-        DigitSum()
+        DigitSum(),
     ]
 
     for operator in operators:

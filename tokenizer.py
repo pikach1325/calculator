@@ -1,10 +1,27 @@
 import re
+from typing import ClassVar
+
 from exceptions import TokenizerError
 
 
 class Tokenizer:
     NUMBER_PATTERN = re.compile(r"\d+(?:\.\d*)?|\.\d+")
-    VALID_SYMBOLS = {"+", "-", "*", "/", "^", "%", "$", "&", "@", "~", "!", "#", "(", ")"}
+    VALID_SYMBOLS: ClassVar[set] = {  # linter make problems otherwise..
+        "+",
+        "-",
+        "*",
+        "/",
+        "^",
+        "%",
+        "$",
+        "&",
+        "@",
+        "~",
+        "!",
+        "#",
+        "(",
+        ")",
+    }
 
     def tokenize(self, expression):
         tokens = []
@@ -17,7 +34,9 @@ class Tokenizer:
                 position += 1
                 continue
 
-            number_match = self.NUMBER_PATTERN.match(expression, position)  # returns a number if found one, otherwise none
+            number_match = self.NUMBER_PATTERN.match(
+                expression, position
+            )  # returns a number if found one, otherwise none
 
             if number_match:
                 number = float(number_match.group())
@@ -31,6 +50,8 @@ class Tokenizer:
                 position += 1
                 continue
 
-            raise TokenizerError(f"Invalid character '{character}' at position {position}")  # not a valid character
+            raise TokenizerError(
+                f"Invalid character '{character}' at position {position}"
+            )  # not a valid character
 
         return tokens

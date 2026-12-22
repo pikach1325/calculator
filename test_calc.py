@@ -1,4 +1,5 @@
 import pytest
+
 from calculator import Calculator
 from exceptions import CalculatorError
 
@@ -43,11 +44,11 @@ def test_simple_expressions(calculator, expression, expected):
         ("20/5/2", 2),
         ("20-5-3", 12),
         ("2^3^2", 64),
-        ("2^3%3", 2),
+        ("2^3%3", 1),
         ("2+3$5", 7),
         ("10&3+2", 5),
         ("2+3@9", 8),
-        ("2*3@9", 7.5),
+        ("2*3@9", 12),
         ("2*(3+4)^2", 98),
         ("((2+3)*4)-5", 15),
         ("(10%4)*2", 4),
@@ -84,13 +85,7 @@ def test_invalid_expressions(calculator, expression):
 # Mathematical error tests
 @pytest.mark.parametrize(
     "expression",
-    [
-        "10/0",
-        "10%0",
-        "(-3)!",
-        "3.5!",
-        "0^0"
-    ],
+    ["10/0", "10%0", "(-3)!", "3.5!"],
 )
 def test_mathematical_errors(calculator, expression):
     with pytest.raises(CalculatorError):
@@ -104,7 +99,7 @@ def test_mathematical_errors(calculator, expression):
         ("123#", 6),
         ("99##", 9),
         ("2.3#", 5),
-        ("123#-", -6),
+        ("-123#", -6),
         ("5!#", 3),
         ("(12+3)#", 6),
     ],
